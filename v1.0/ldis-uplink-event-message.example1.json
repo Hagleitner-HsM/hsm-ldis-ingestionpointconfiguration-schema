@@ -1,0 +1,47 @@
+{
+    "ingestionPointId": "6d89a7fb-39b0-4ec3-a6b4-2b73ec18357a",
+    "ldisTime": "2026-06-14T04:38:57.912487931+00:00",
+    "nsTime": "2026-06-14T04:38:57.912487931+00:00",
+    "deviceInfo": {
+        "devEui": "34c5d00188366ce9",
+        "deviceName": "34c5d00188366ce9"
+    },
+    "componentTypeId": "4cd9a6ff-04b4-4841-95f6-33f942bd1410",
+    "fCnt": 117,
+    "fPort": 2,
+    "confirmed": false,
+    "data": "AUBMAAAAEwAAAKQlPQ==",
+    "rxInfo": [
+        {
+            "gatewayId": "502df4fffe5ec4b8",
+            "gwTime": "2026-06-14T04:38:57.912487931+00:00",
+            "nsTime": "2026-06-14T04:38:57.974711791+00:00",
+            "rssi": -95,
+            "snr": 10.75,
+            "channel": 1,
+            "rfChain": 1,
+            "radioQualityIndex": 74
+        },
+        {
+            "gatewayId": "502df4fffe5e87e4",
+            "gwTime": "2026-06-14T04:38:57.919253117+00:00",
+            "nsTime": "2026-06-14T04:38:57.987819284+00:00",
+            "rssi": -114,
+            "snr": 1.5,
+            "channel": 1,
+            "rfChain": 1,
+            "radioQualityIndex": 35
+        }
+    ],
+    "txInfo": {
+        "frequency": 868300000,
+        "modulation": {
+            "lora": {
+                "bandwidth": 125000,
+                "spreadingFactor": 7,
+                "codeRate": "CR_4_5"
+            }
+        }
+    },  
+    "radioQualityIndex": 74
+}

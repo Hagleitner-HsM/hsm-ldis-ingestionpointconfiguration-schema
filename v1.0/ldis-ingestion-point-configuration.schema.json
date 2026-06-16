@@ -1,0 +1,205 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schema.hagleitner.com/hsm/lids-ingestion-point-configuration.schema.json",
+    "title": "LDIS Ingestion Point Configuration",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+            "id",
+            "description",
+            "type",
+            "typeConfiguration"
+        ],
+        "properties": {
+            "id": {
+                "$ref": "#/$defs/uuid",
+                "description": "Identifier of the ingestion point."
+            },
+            "description": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Human-readable description for the ingestion point."
+            },
+            "type": {
+                "type": "string",
+                "enum": [
+                    "ChirpstackAzureServiceBusIntegration",
+                    "SwisscomLpnWebhook"
+                ],
+                "description": "Discriminator selecting the expected structure of typeConfiguration."
+            },
+            "typeConfiguration": {
+                "type": "object",
+                "description": "Configuration object whose structure depends on type."
+            }
+        },
+        "allOf": [
+            {
+                "if": {
+                    "properties": {
+                        "type": {
+                            "enum": [
+                                "ChirpstackAzureServiceBusIntegration"
+                            ]
+                        }
+                    }
+                },
+                "then": {
+                    "properties": {
+                        "typeConfiguration": {
+                            "$ref": "#/$defs/chirpstackAzureServiceBusConfiguration"
+                        }
+                    }
+                }
+            },
+            {
+                "if": {
+                    "properties": {
+                        "type": {
+                            "enum": [
+                                "SwisscomLpnWebhook"
+                            ]
+                        }
+                    }
+                },
+                "then": {
+                    "properties": {
+                        "typeConfiguration": {
+                            "$ref": "#/$defs/swisscomWebhookConfiguration"
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "$defs": {
+        "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "description": "UUID in canonical hyphen-separated form (8-4-4-4-12 hexadecimal characters)."
+        },
+        "chirpstackAzureServiceBusConfiguration": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "connection"
+            ],
+            "properties": {
+                "connection": {
+                    "$ref": "#/$defs/azureServiceBusConnection"
+                },
+                "queue": {
+                    "$ref": "#/$defs/azureServiceBusQueue"
+                },
+                "topic": {
+                    "$ref": "#/$defs/azureServiceBusTopic"
+                }
+            },
+            "oneOf": [
+                {
+                    "required": [
+                        "queue"
+                    ]
+                },
+                {
+                    "required": [
+                        "topic"
+                    ]
+                }
+            ]
+        },
+        "azureServiceBusConnection": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "fullyQualifiedNamespace",
+                "authenticationMode",
+                "clientId",
+                "connectionString"
+            ],
+            "properties": {
+                "fullyQualifiedNamespace": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Azure Service Bus namespace host name, e.g. my-namespace.servicebus.windows.net."
+                },
+                "authenticationMode": {
+                    "type": "string",
+                    "enum": [
+                        "managedIdentity",
+                        "connectionString"
+                    ],
+                    "description": "Authentication strategy used to connect to Azure Service Bus."
+                },
+                "clientId": {
+                    "oneOf": [
+                        {
+                            "$ref": "#/$defs/uuid"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Managed Identity client ID when user-assigned identity is used; otherwise null."
+                },
+                "connectionString": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "Azure Service Bus connection string when authenticationMode is connectionString; otherwise null."
+                }
+            }
+        },
+        "azureServiceBusQueue": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Queue name used by the ingestion process."
+                }
+            }
+        },
+        "azureServiceBusTopic": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "name",
+                "subscriptionName"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Topic name used by the ingestion process."
+                },
+                "subscriptionName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Subscription name on the topic used by the ingestion process."
+                }
+            }
+        },
+        "swisscomWebhookConfiguration": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "clientId"
+            ],
+            "properties": {
+                "clientId": {
+                    "$ref": "#/$defs/uuid",
+                    "description": "Client identifier used for Swisscom WebHook integration."
+                }
+            }
+        }
+    }
+}

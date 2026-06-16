@@ -1,0 +1,43 @@
+[
+    {
+        "id": "36a7a31d-ca51-446d-a6c4-c2177c335e97",
+        "description": "HsM LNSE, Hagleitner THN",
+        "type": "ChirpstackAzureServiceBusIntegration",
+        "typeConfiguration": {
+            "connection": {
+                "fullyQualifiedNamespace": "my-servicebus-namespace.servicebus.windows.net",
+                "authenticationMode": "managedIdentity",
+                "clientId": null,
+                "connectionString": null
+            },
+            "queue": {
+                "name": "chirpstack-hagleitner-thn-events"
+            }
+        }
+    },
+    {
+        "id": "fb9aa705-648b-4340-b2cf-474d8c88f733",
+        "description": "HsM LNSE, topic-based ingestion",
+        "type": "ChirpstackAzureServiceBusIntegration",
+        "typeConfiguration": {
+            "connection": {
+                "fullyQualifiedNamespace": "my-servicebus-namespace.servicebus.windows.net",
+                "authenticationMode": "managedIdentity",
+                "clientId": null,
+                "connectionString": null
+            },
+            "topic": {
+                "name": "chirpstack-hagleitner-thn-events",
+                "subscriptionName": "ldis-prod-ingestion"
+            }
+        }
+    },
+    {
+        "id": "e9121ad0-e14c-4e67-aeb7-be85ad050f99",
+        "description": "Swiss Telecom OSB",
+        "type": "SwisscomLpnWebhook",
+        "typeConfiguration": {
+            "clientId": "00000000-0000-0000-0000-000000000000"
+        }
+    }
+]

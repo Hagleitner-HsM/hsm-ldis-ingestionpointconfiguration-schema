@@ -1,0 +1,53 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schema.hagleitner.com/hsm/ldis-uplink-event-message.schema.json",
+    "title": "Normalized LDIS Uplink Event Message",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "ingestionPointId",
+        "nsTime",
+        "deviceInfo"
+    ],
+    "properties": {
+        "ingestionPointId": {
+            "$ref": "#/$defs/uuid",
+            "description": "Identifier of the LDIS ingestion point."
+        },
+        "ldisTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the LDIS service received the uplink event, in RFC 3339 format."
+        },
+        "nsTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Network Server time when the uplink event was handled (ChirpStack event timestamp)."
+        },
+        "deviceInfo": {
+            "properties": {
+                "devEui": {
+                    "type": "string",
+                    "pattern": "^[A-Fa-f0-9]{16}$",
+                    "description": "LoRaWAN DevEUI of the sending end-device as 16 hexadecimal characters."
+                },
+                "deviceName": {
+                    "type": "string",
+                    "description": "Human-readable name of the sending end-device."
+                }
+            },
+            "description": "Device information of the sending end-device.",
+             "required": [
+                "devEui"
+            ]
+        }
+    },
+    "$defs": {
+        "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "description": "UUID in canonical hyphen-separated form (8-4-4-4-12 hexadecimal characters)."
+        }
+    }
+}

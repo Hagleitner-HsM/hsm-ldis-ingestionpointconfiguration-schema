@@ -1,0 +1,16 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "**/v1.0/ldis-uplink-event-message.example*.json"
+      ],
+      "url": "./v1.0/ldis-uplink-event-message.schema.json"
+    },
+    {
+      "fileMatch": [
+        "**/v1.0/ldis-join-event-message.example*.json"
+      ],
+      "url": "./v1.0/ldis-join-event-message.schema.json"
+    },    
+  ]
+}
