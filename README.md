@@ -1,0 +1,1 @@
+# hsm-ldis-ingestionpointconfiguration-schema
